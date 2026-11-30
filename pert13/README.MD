@@ -24,7 +24,7 @@ Perangkat lunak yang diperlukan:
 - Composer
 - Node.js beserta NPM
 - Database MySQL atau SQLite
-- API client (Thunder Client / Postman / Insomnia)
+- API client (Thunder Client / Postman / Insomnia) atau terminal
 
 ## C. Langkah Instalasi Project
 
@@ -64,7 +64,7 @@ Perangkat lunak yang diperlukan:
    ```
    http://127.0.0.1:8000/api
    ```
-3. Kirim request ke endpoint melalui API client yang dipilih.
+3. Kirim request ke endpoint melalui API client atau terminal.
 4. Opsional, jalankan unit test bawaan:
    ```bash
    php artisan test
@@ -102,18 +102,17 @@ Request POST dan PATCH dikirim dengan header `Content-Type: application/json` da
 **POST `/api/buku/create`**
 ```json
 {
-  "judul": "Pemrograman Web dengan Laravel",
-  "penulis": "Budi Santoso",
-  "penerbit": "Informatika",
-  "tahun_terbit": 2023,
-  "stok": 10
+  "jumlah_eksemplar": 5,
+  "title": "Bumi",
+  "isbn": "978-97257",
+  "nama_penulis": "Tere Liye"
 }
 ```
 
 **PATCH `/api/buku/update/{id}`** (cukup kirim field yang diubah)
 ```json
 {
-  "stok": 8
+  "jumlah_eksemplar": 10
 }
 ```
 
@@ -122,17 +121,16 @@ Request POST dan PATCH dikirim dengan header `Content-Type: application/json` da
 **POST `/api/anggota/create`**
 ```json
 {
-  "nama": "Siti Aminah",
-  "email": "siti@example.com",
-  "no_telepon": "081234567890",
-  "alamat": "Jl. Merdeka No. 10, Bekasi"
+  "nama_anggota": "Muzaki Arifin",
+  "id_anggota": "AGT-97257"
 }
 ```
 
 **PATCH `/api/anggota/update/{id}`**
 ```json
 {
-  "no_telepon": "089876543210"
+  "nama_anggota": "Muzaki Arifin Update",
+  "id_anggota": "AGT-97257"
 }
 ```
 
@@ -141,18 +139,16 @@ Request POST dan PATCH dikirim dengan header `Content-Type: application/json` da
 **POST `/api/pinjam-buku/create`**
 ```json
 {
-  "anggota_id": 1,
-  "buku_id": 1,
-  "tanggal_pinjam": "2026-11-26",
-  "tanggal_kembali": "2026-12-03",
-  "status": "dipinjam"
+  "tanggal_pinjam": "2026-11-28",
+  "id_buku": 43,
+  "id_anggota": 33
 }
 ```
 
 **PATCH `/api/pinjam-buku/update/{id}`**
 ```json
 {
-  "status": "dikembalikan"
+  "tanggal_pengembalian": "2026-12-05"
 }
 ```
 
@@ -160,66 +156,66 @@ Request POST dan PATCH dikirim dengan header `Content-Type: application/json` da
 
 ### G.1 Entitas Buku
 
+- **Menambah buku baru** (`POST /api/buku/create`), status 201
+
+  ![POST Buku](../img/after/pert13/01_POST_Tambah_Buku.png)
+
 - **Menampilkan data buku** (`GET /api/buku/get`)
 
-  ![GET Buku](../img/after/pert13/getbuku.png
+  ![GET Buku](../img/after/pert13/02_GET_Tampilkan_Buku.png)
 
-- **Menambah buku baru** (`POST /api/buku/create`)
+- **Mengubah data buku** (`PATCH /api/buku/update/{id}`), status 200
 
-  ![POST Buku](../img/after/pert13/postbuku.png)
+  ![PATCH Buku](../img/after/pert13/03_PATCH_Update_Buku.png)
 
-- **Mengubah data buku** (`PATCH /api/buku/update/{id}`)
+- **Menghapus buku** (`DELETE /api/buku/delete/{id}`), status 200
 
-  ![PATCH Buku](../img/after/pert13/patchbuku.png)
-
-- **Menghapus buku** (`DELETE /api/buku/delete/{id}`)
-
-  ![DELETE Buku](../img/after/pert13/deletebuku.png)
+  ![DELETE Buku](../img/after/pert13/04_DELETE_Hapus_Buku.png)
 
 ### G.2 Entitas Anggota
 
+- **Menambah anggota baru** (`POST /api/anggota/create`), status 201
+
+  ![POST Anggota](../img/after/pert13/01_POST_Tambah_Anggota.png)
+
 - **Menampilkan data anggota** (`GET /api/anggota/get`)
 
-  ![GET Anggota](../img/after/pert13/getanggota.png)
+  ![GET Anggota](../img/after/pert13/02_GET_Tampilkan_Anggota.png)
 
-- **Menambah anggota baru** (`POST /api/anggota/create`)
+- **Mengubah data anggota** (`PATCH /api/anggota/update/{id}`), status 200
 
-  ![POST Anggota](../img/after/pert13/postanggota.png)
+  ![PATCH Anggota](../img/after/pert13/03_PATCH_Update_Anggota.png)
 
-- **Mengubah data anggota** (`PATCH /api/anggota/update/{id}`)
+- **Menghapus anggota** (`DELETE /api/anggota/delete/{id}`), status 200
 
-  ![PATCH Anggota](../img/after/pert13/patchanggota.png)
-
-- **Menghapus anggota** (`DELETE /api/anggota/delete/{id}`)
-
-  ![DELETE Anggota](../img/after/pert13/deleteanggota.png)
+  ![DELETE Anggota](../img/after/pert13/04_DELETE_Hapus_Anggota.png)
 
 ### G.3 Entitas Peminjaman Buku
 
+- **Mencatat peminjaman baru** (`POST /api/pinjam-buku/create`), status 201
+
+  ![POST Pinjam Buku](../img/after/pert13/postpinjambuku_rava.png)
+
 - **Menampilkan data peminjaman** (`GET /api/pinjam-buku/get`)
 
-  ![GET Pinjam Buku](../img/after/pert13/getpinjambuku.png)
+  ![GET Pinjam Buku](../img/after/pert13/getpinjambuku_1__rava.png)
 
-- **Mencatat peminjaman baru** (`POST /api/pinjam-buku/create`)
+- **Mengubah data peminjaman** (`PATCH /api/pinjam-buku/update/{id}`), status 200
 
-  ![POST Pinjam Buku](../img/after/pert13/postpinjambuku.png)
+  ![PATCH Pinjam Buku](../img/after/pert13/patchpinjambuku_1__rava.png)
 
-- **Mengubah data peminjaman** (`PATCH /api/pinjam-buku/update/{id}`)
+- **Menghapus data peminjaman** (`DELETE /api/pinjam-buku/delete/{id}`), status 200
 
-  ![PATCH Pinjam Buku](../img/after/pert13/patchpinjambuku.png)
-
-- **Menghapus data peminjaman** (`DELETE /api/pinjam-buku/delete/{id}`)
-
-  ![DELETE Pinjam Buku](../img/after/pert13/deletepinjambuku.png)
+  ![DELETE Pinjam Buku](../img/after/pert13/deletepinjambuku_1__rava.png)
 
 ## H. Kendala dan Kesimpulan
 
 ### Kendala yang Dihadapi
 
-1. **Request PATCH/POST tidak terbaca atau muncul redirect.** Hal ini terjadi karena header `Accept: application/json` belum diatur di API client, sehingga Laravel mengembalikan halaman HTML, bukan JSON. Masalah teratasi setelah header ditambahkan.
-2. **Error koneksi database saat `php artisan migrate`.** Penyebabnya adalah konfigurasi `DB_*` pada `.env` belum sesuai atau database belum dibuat. Setelah konfigurasi diperbaiki, migrasi berjalan normal.
-3. **Error foreign key pada data peminjaman.** Request gagal ketika `anggota_id` atau `buku_id` merujuk ke data yang belum ada. Solusinya adalah memastikan data buku dan anggota sudah terisi (melalui seeder atau POST) sebelum membuat peminjaman.
+1. **Request PATCH/POST tidak terbaca atau muncul redirect.** Hal ini terjadi karena header `Accept: application/json` belum diatur, sehingga Laravel mengembalikan halaman HTML, bukan JSON. Masalah teratasi setelah header ditambahkan.
+2. **Error koneksi database saat `php artisan migrate`.** Penyebabnya adalah konfigurasi `DB_*` pada `.env` belum sesuai atau database belum dibuat.
+3. **Error foreign key pada data peminjaman.** Request gagal ketika `id_anggota` atau `id_buku` merujuk ke data yang belum ada. Solusinya adalah memastikan data buku dan anggota sudah dibuat terlebih dahulu sebelum mencatat peminjaman.
 
 ### Kesimpulan
 
-Dalam praktikum ini REST API perpustakaan berhasil dibangun dengan Laravel. API mencakup tiga entitas (buku, anggota, peminjaman) dengan operasi CRUD lengkap. Routing di `routes/api.php`, controller, migrasi, dan seeder membuat struktur aplikasi rapi dan mudah dikembangkan. Hasil pengujian di API client menunjukkan seluruh endpoint berjalan sesuai yang diharapkan.
+Dalam praktikum ini REST API perpustakaan berhasil dibangun dengan Laravel. API mencakup tiga entitas (buku, anggota, peminjaman) dengan operasi CRUD lengkap. Routing di `routes/api.php`, controller, migrasi, dan seeder membuat struktur aplikasi rapi dan mudah dikembangkan. Hasil pengujian menunjukkan seluruh endpoint berjalan sesuai yang diharapkan.
