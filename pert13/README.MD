@@ -162,7 +162,7 @@ Request POST dan PATCH dikirim dengan header `Content-Type: application/json` da
 
 - **Menampilkan data buku** (`GET /api/buku/get`)
 
-  ![GET Buku](../img/after/pert13/getbuku.png)
+  ![GET Buku](../img/after/pert13/getbuku.png
 
 - **Menambah buku baru** (`POST /api/buku/create`)
 
