@@ -121,7 +121,7 @@ Request POST dan PATCH dikirim dengan header `Content-Type: application/json` da
 **POST `/api/anggota/create`**
 ```json
 {
-  "nama_anggota": "Muzaki Arifin",
+  "nama_anggota": "Muchamad Rava Alvriansyah",
   "id_anggota": "AGT-97257"
 }
 ```
@@ -129,7 +129,7 @@ Request POST dan PATCH dikirim dengan header `Content-Type: application/json` da
 **PATCH `/api/anggota/update/{id}`**
 ```json
 {
-  "nama_anggota": "Muzaki Arifin Update",
+  "nama_anggota": "Muchamad Rava Alvriansyah Update",
   "id_anggota": "AGT-97257"
 }
 ```
